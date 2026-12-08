@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ethan Stelzer — cinematography and video editing portfolio.">
+  <title>Ethan Stelzer | Film Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101014;
+      --surface: #18181f;
+      --panel: #1d1b22;
+      --ink: #f6eee1;
+      --muted: #c0b6ae;
+      --line: #403942;
+      --accent: #f0b780;
+      --accent-ink: #231711;
+      --font-body: "Avenir Next", Avenir, "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+      --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+    body { margin: 0; background: var(--background); color: var(--ink); font-family: var(--font-body); line-height: 1.65; }
+    a { color: inherit; text-underline-offset: 5px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .skip { position: absolute; left: 16px; top: -100px; z-index: 9; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1220px, 88%); margin: 0 auto; }
+    .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .muted { color: var(--muted); }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.06; letter-spacing: -.035em; }
+    h2 { font-size: clamp(42px, 7vw, 86px); margin-bottom: 0; }
+    h3 { font-size: clamp(27px, 4vw, 52px); margin-bottom: 0; }
+    h4 { font-size: clamp(22px, 2.5vw, 32px); margin-bottom: 12px; }
+
+    header { background: #101014; border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 20px; }
+    .monogram { color: var(--accent); text-decoration: none; font-family: var(--font-display); font-size: 30px; letter-spacing: -.045em; }
+    header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; font-size: 13px; }
+    header nav a { padding: 10px 0; text-decoration: none; }
+    header nav a + a { margin-left: clamp(12px, 3vw, 34px); }
+    header nav a:hover, footer a:hover { color: var(--accent); }
+
+    .hero { background: radial-gradient(ellipse at 79% 30%, #3a2929 0%, #1d1920 37%, var(--background) 76%); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding: clamp(44px, 7vw, 104px) 0; }
+    .hero-copy .eyebrow { color: var(--accent); display: inline-block; }
+    h1 { font-size: clamp(68px, 9.5vw, 140px); line-height: .89; letter-spacing: -.06em; max-width: 7ch; margin: 22px 0 26px; overflow-wrap: anywhere; }
+    .purpose { max-width: 25ch; text-wrap: balance; color: var(--muted); font-family: var(--font-display); font-style: italic; font-size: clamp(21px, 2.4vw, 34px); line-height: 1.25; margin-bottom: 26px; }
+    .text-link { display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); padding: 12px 15px; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .text-link span { margin-left: 18px; }
+    .text-link:hover { background: #ffd1a6; }
+    .portrait { margin: 0; padding: 10px; border: 1px solid #73564f; background: #181418; box-shadow: 0 22px 55px #0007; }
+    .portrait-slot { width: 100%; aspect-ratio: 1.05; }
+    .portrait-slot img { object-position: 50% 43%; filter: saturate(.67) contrast(1.06) brightness(.9); }
+    .portrait-slot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, #9c4a271c, transparent 55%, #170f1c4d); pointer-events: none; }
+    figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; padding-top: 11px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .portrait figcaption { padding-left: 3px; }
+
+    .about, .contact { display: grid; gap: clamp(26px, 7vw, 96px); align-items: center; padding: clamp(54px, 8vw, 106px) 0; border-top: 1px solid var(--line); }
+    .about { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .about h2, .contact h2 { margin-bottom: 20px; }
+    .about-copy { max-width: 66ch; }
+    .section-photo { padding: 10px; background: var(--panel); border: 1px solid #73564f; }
+    .section-photo-slot { width: 100%; aspect-ratio: 4/3; }
+    .section-photo-slot img { object-position: 50% 40%; }
+    .about-copy > p { color: var(--ink); font-size: clamp(17px, 1.65vw, 22px); line-height: 1.65; }
+    .belief { padding-left: 20px; margin-top: 28px; border-left: 2px solid var(--accent); color: var(--muted); }
+    .belief p { margin-bottom: 0; }
+
+    .projects-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(26px, 7vw, 96px); align-items: start; border-top: 1px solid var(--line); padding: clamp(52px, 7vw, 92px) 0; }
+    .project-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .project-links a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--line); text-decoration: none; overflow-wrap: anywhere; }
+    .project-links a::after { content: '→'; color: var(--accent); }
+    .project-links a:hover { color: var(--accent); background: var(--surface); }
+
+    .work { background: #16151b; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(42px, 7vw, 90px) 0; }
+    .film-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; justify-content: space-between; margin-bottom: 24px; }
+    .role { color: var(--accent); font-size: 13px; }
+    .work figure { margin: 0; min-width: 0; }
+    .placeholder { position: relative; display: grid; place-items: center; overflow: hidden; text-align: center; background: radial-gradient(ellipse at 76% 8%, #3b2930, #1b1921 54%, #121116 100%); border: 1px solid #51454c; }
+    .placeholder img, .placeholder video, .film-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .placeholder img { object-fit: cover; }
+    .film-slot { aspect-ratio: 2.35; }
+    .film-slot:has(.placeholder-copy)::before, .still-slot:has(.placeholder-copy)::before { content: ''; position: absolute; inset: 12px; border: 1px solid #ceaa9752; pointer-events: none; }
+    .placeholder video, .film-slot iframe { background: #0c0b0f; object-fit: contain; }
+    .placeholder-copy { padding: 22px; display: grid; gap: 4px; }
+    .placeholder-copy strong { font-size: 13px; font-weight: 600; }
+    .placeholder-copy small { color: var(--muted); font-size: 12px; }
+    .project-intro { padding: 30px 0; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+    .project-intro p, .contribution p { color: var(--muted); max-width: 62ch; }
+    .project-intro p, .contribution p:last-child { margin-bottom: 0; }
+    .contribution { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(24px, 7vw, 94px); align-items: start; }
+    .still-slot, .project-media { aspect-ratio: 16/10; }
+    .project-video { aspect-ratio: 16/9; }
+    .project-video--portrait { aspect-ratio: 9/16; }
+
+    .future { padding: clamp(42px, 6vw, 82px) 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 20px; align-items: start; }
+    .project-card { min-width: 0; padding: clamp(20px, 2.8vw, 32px); background: var(--surface); border: 1px solid var(--line); }
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--accent); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+    .project-card h3 { font-size: clamp(25px, 3vw, 38px); margin-bottom: 16px; overflow-wrap: anywhere; }
+    .project-card--in-progress { background: linear-gradient(130deg, #302127, var(--panel) 80%); border-top: 2px solid var(--accent); }
+    .project-card--in-progress p, .project-detail p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+    .project-detail { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+    .project-detail h4 { font-size: 23px; margin-bottom: 8px; }
+    .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .contact .section-photo { order: -1; }
+    body:not(.editing) .contact[data-contact-empty] { grid-template-columns: 1fr; }
+    body:not(.editing) .contact[data-contact-empty] .section-photo { display: none; }
+    .contact-location { color: var(--muted); }
+    .contact-fields { display: grid; gap: 22px; }
+    .contact-fields p { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .contact-fields a { color: var(--accent); }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 36px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 12px; color: var(--muted); }
+
+    .editor { display: flex; gap: 7px; align-items: center; }
+    body.editing .editor { position: fixed; z-index: 8; bottom: 16px; right: 20px; padding: 6px; background: var(--panel); border: 1px solid #67565c; box-shadow: 0 6px 22px #0008; }
+    .editor button, .upload-label, .add-project { border: 1px solid #756368; background: var(--surface); color: var(--ink); padding: 7px 11px; font-size: 11px; }
+    .editor .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .editor button:hover, .upload-label:hover, .add-project:hover { border-color: var(--accent); }
+    .edit-only { display: none; }
+    body.editing .edit-only { display: inline-block; }
+    body.editing [data-edit] { outline: 1px dashed var(--accent); outline-offset: 4px; min-height: 1em; }
+    body.editing [data-edit]:focus { outline: 2px solid var(--accent); }
+    .upload-label { position: absolute; z-index: 3; bottom: 16px; left: 16px; cursor: pointer; }
+    .upload-label input { display: none; }
+    .section-photo .upload-label input { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .section-photo .upload-label:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .add-project { margin-top: 22px; }
+    #edit-help { display: none; padding: 12px 6%; background: #32272a; color: var(--ink); font-size: 13px; }
+    body.editing #edit-help { display: block; }
+    #status { position: fixed; left: 20px; bottom: 18px; max-width: min(50vw, 520px); z-index: 10; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-size: 12px; padding: 8px 12px; }
+    #status:empty { display: none; }
+
+    @media (max-width: 760px) {
+      header .wrap { min-height: 62px; }
+      header nav { font-size: 12px; }
+      .hero-grid, .about, .projects-heading, .contribution, .contact { grid-template-columns: 1fr; }
+      .hero-grid { gap: 28px; }
+      .hero-copy h1 { max-width: 12ch; font-size: clamp(59px, 12vw, 94px); margin-top: 18px; margin-bottom: 22px; }
+      .portrait, .section-photo { width: min(100%, 475px); }
+      .contact .section-photo { order: 0; }
+      .film-slot { aspect-ratio: 16/10; }
+      body.editing .editor { right: 12px; bottom: 12px; }
+      #status { left: 12px; bottom: 62px; max-width: calc(100vw - 24px); }
+    }
+    @supports not (aspect-ratio: 1) {
+      .portrait-slot, .film-slot, .still-slot, .project-media, .section-photo-slot { height: 0; }
+      .portrait-slot { padding-top: 95.24%; }
+      .film-slot { padding-top: 42.55%; }
+      .still-slot, .project-media { padding-top: 62.5%; }
+      .project-video { padding-top: 56.25%; }
+      .project-video--portrait { padding-top: 177.78%; }
+      .section-photo-slot { padding-top: 75%; }
+      .placeholder-copy { position: absolute; top: 50%; left: 0; width: 100%; transform: translateY(-50%); }
+      @media (max-width: 760px) { .film-slot { padding-top: 62.5%; } }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      .editor, #edit-help, #status, .edit-only { display: none !important; }
+      :root { color-scheme: light; --background: #fff; --surface: #fff; --panel: #fff; --ink: #171717; --muted: #393939; --line: #aaa; --accent: #64340e; }
+      header, .hero, .work, .project-card--in-progress, .portrait, .section-photo, .placeholder { background: #fff; }
+      .portrait { box-shadow: none; }
+      .text-link { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="monogram" href="#main" aria-label="Ethan Stelzer home">ES.</a>
+      <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">All Projects</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Cinematography &amp; video editing</span>
+          <h1 id="name">Ethan Stelzer</h1>
+          <p class="purpose">God created me so I could create for Him</p>
+          <a class="text-link" href="#film">Explore the featured film <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="portrait">
+          <!-- To add a local headshot manually, replace the placeholder-copy with an img using src="assets/headshot.jpg" and alt="Ethan Stelzer". -->
+          <div class="portrait-slot placeholder" data-media="portrait" data-alt="Ethan Stelzer"><img alt="Ethan Stelzer" src="assets/ethan-portrait.png">
+          </div>
+          <figcaption><span>Portrait</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About</h2>
+        <div class="about-copy">
+          <p>I started making short films in my junior year of high school, and that experience made me want to work in media. At Cedarville, I’ve built on that interest through camera operation, video editing, and audio post-production. I’m working toward a career in cinematography and editing, where I can shape how an audience experiences a story.</p>
+          <div class="belief"><p>My faith in Christ shapes how I approach my work. I want the care I put into a story and the way I work with others to reflect Him.</p></div>
+        </div>
+      </div>
+      <div class="section-photo">
+        <div class="section-photo-slot placeholder" data-media="about-photo" data-alt="Ethan Stelzer"><img alt="Video camera on a tripod beside a sports field" src="assets/about-camera.jpg">
+        </div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="projects-heading wrap">
+        <h2 id="projects-title">All Projects</h2>
+        <nav aria-label="Individual projects">
+          <ul class="project-links" id="project-links">
+            <li><a href="#film">Bunions and Dragons</a></li>
+            <li><a href="#project-1">Lego Batman ADR Project</a></li>
+            <li><a href="#project-2">Secret Hitler Commercial</a></li>
+            <li><a href="#project-3">Other Projects in the Making</a></li>
+          </ul>
+        </nav>
+      </div>
+      <article class="work" id="film" aria-labelledby="film-title">
+        <div class="wrap">
+          <div class="film-title"><h3 id="film-title">Bunions and Dragons</h3><span class="role">Camera operator · Short film</span></div>
+          <figure>
+            <!-- Replace the placeholder-copy with a video controls playsinline element or a titled YouTube/Vimeo iframe when hosted. -->
+            <div class="film-slot placeholder" data-media="film">
+              <video controls="" playsinline="" preload="metadata" aria-label="Bunions and Dragons" poster="assets/bunions-and-dragons-poster.jpg">
+                <source type="video/mp4; codecs=&quot;avc1.640020, mp4a.40.2&quot;" src="assets/bunions-and-dragons.mp4">
+                <source type="video/webm" src="assets/bunions-and-dragons.webm">
+              </video>
+            </div>
+            <figcaption><span>Bunions and Dragons</span></figcaption>
+          </figure>
+          <section class="project-intro" aria-labelledby="film-about-title">
+            <h4 id="film-about-title">About the project</h4>
+            <p>Bunions and Dragons is a short film about sock puppets playing Dungeons &amp; Dragons. I chose it for my portfolio because it shows how I use camera placement to support the story.</p>
+          </section>
+          <section class="contribution" aria-labelledby="film-contribution-title">
+            <div>
+              <h4 id="film-contribution-title">What I did</h4>
+              <p>As camera operator, I chose camera angles and filmed with a DJI RS 4 gimbal.</p>
+              <p>For the final guard’s scene, I lay where the character had been lying and aimed the camera upward. The shot added visual variety and made the guard feel more vulnerable. That choice taught me to start with what an audience should feel, then work out where to put the camera.</p>
+            </div>
+            <figure>
+              <div class="still-slot placeholder" data-media="still">
+                <img src="assets/bunions-and-dragons-poster.jpg" alt="Three sock puppets at a tabletop in Bunions and Dragons">
+              </div>
+            </figure>
+          </section>
+        </div>
+      </article>
+      <div class="future wrap">
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" id="project-1" aria-labelledby="project-1-title">
+            <div class="card-top"><span>Project 01</span><span>Audio post-production</span></div>
+            <h3 id="project-1-title">Lego Batman ADR Project</h3>
+            <div class="project-media project-video placeholder" data-media="project-1">
+              <video controls="" playsinline="" preload="metadata" aria-label="Lego Batman ADR Project, opening 30 seconds" poster="assets/lego-batman-adr-poster.jpg">
+                <source type="video/mp4; codecs=&quot;avc1.64001f, mp4a.40.2&quot;" src="assets/lego-batman-adr.mp4">
+                <source type="video/webm" src="assets/lego-batman-adr.webm">
+              </video>
+            </div>
+            <div class="project-detail project-about">
+              <h4>About the project</h4>
+              <p>Our team rebuilt the audio for a scene from The Lego Batman Movie. We recorded our own dialogue, created half of the sound effects, and sourced the rest. We chose the scene to challenge ourselves with mechanical sounds and reverb. This 30-second excerpt shows my work in audio post-production.</p>
+            </div>
+            <div class="project-detail project-contribution">
+              <h4>What I did</h4>
+              <p>I synced the sound effects to the picture and balanced reverb in Pro Tools. Rebuilding audio as a team taught me to listen to how my effects fit alongside everyone else’s work. Timing helped connect the effects to the action, and reverb helped place the sounds in the scene.</p>
+            </div>
+          </article>
+          <article class="project-card" id="project-2" aria-labelledby="project-2-title">
+            <div class="card-top"><span>Project 02</span><span>Commercial · 30 sec</span></div>
+            <h3 id="project-2-title">Secret Hitler Commercial</h3>
+            <div class="project-media project-video project-video--portrait placeholder" data-media="project-2">
+              <video controls="" playsinline="" preload="metadata" aria-label="Secret Hitler Commercial" poster="assets/secret-hitler-commercial-poster.jpg">
+                <source type="video/mp4; codecs=&quot;avc1.64001f, mp4a.40.2&quot;" src="assets/secret-hitler-commercial.mp4">
+                <source type="video/webm" src="assets/secret-hitler-commercial.webm">
+              </video>
+            </div>
+            <div class="project-detail project-about">
+              <h4>About the project</h4>
+              <p>For this class project, our team created a 30-second commercial for the social deduction board game Secret Hitler. I wanted to show what a typical round feels like. I included the commercial because it shows how I carry an idea from script to edit.</p>
+            </div>
+            <div class="project-detail project-contribution">
+              <h4>What I did</h4>
+              <p>I wrote the script, directed the shoot, operated the camera, and edited the final spot. Working across those roles taught me to communicate the idea clearly to the team and prioritize what the audience could understand in 30 seconds.</p>
+            </div>
+          </article>
+          <article class="project-card project-card--in-progress" id="project-3" aria-labelledby="project-3-title">
+            <h3 id="project-3-title">Other Projects in the Making</h3>
+            <p>I’ll share new film and editing projects here as they’re ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Get in touch.</h2>
+        <p class="contact-location">Studying in Cedarville, Ohio</p>
+        <div class="contact-fields">
+          <div><p class="eyebrow muted">Email</p><p><a id="contact-email" href="mailto:ethanjstelzer@icloud.com">ethanjstelzer@icloud.com</a></p></div>
+          <div><p class="eyebrow muted">Professional links</p><p><a href="https://www.linkedin.com/in/ethan-stelzer">www.linkedin.com/in/ethan-stelzer</a></p></div>
+        </div>
+      </div>
+      <div class="section-photo">
+        <div class="section-photo-slot placeholder" data-media="contact-photo" data-alt="Ethan Stelzer">
+          <img src="assets/contact-volleyball.webp" alt="Volleyball player celebrating on the court">
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Ethan Stelzer / Portfolio</span>
+      <a href="#contact">Contact</a>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+
+
+</body></html>
